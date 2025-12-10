@@ -1,0 +1,29 @@
+{
+  "name": "namastereact",
+  "version": "1.0.0",
+  "description": "Namaste React",
+  "homepage": "https://github.com/inikhilgarg/namaste-react#readme",
+  "bugs": {
+    "url": "https://github.com/inikhilgarg/namaste-react/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/inikhilgarg/namaste-react.git"
+  },
+  "license": "ISC",
+  "author": "Nikhil Garg",
+  "type": "commonjs",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.3"
+  },
+  "dependencies": {
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "browserslist": [
+    "last 2 version"
+  ]
+}
