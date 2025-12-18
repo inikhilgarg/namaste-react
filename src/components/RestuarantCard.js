@@ -10,6 +10,7 @@ const RestuarantCard = ({resData})=>{
                 <p>{cuisines.join(', ')}</p>
                 {avgRating && <p>{avgRating} rating</p>}
                 <p>{areaName}</p>
+                <p>{costForTwo}</p>
             </div>
         </div>
     )
