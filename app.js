@@ -25,5 +25,26 @@ const structure = React.createElement('div',{id: 'parent'},
     ]
 )
 
+// JSX - Javascript XML => transpilled into React.createElement (JS object) by babel => render into HTML element
+const jsxheading = <h1 id="heading" className='hello'>Hello World using Namaste React 🚀</h1>
+
+const Header = ({children})=>{
+    return (
+        <div className="heading">
+            <h1>React tutorial</h1>
+            <h2>Logout</h2>
+            {children}
+        </div>
+    )
+}
+
+const MainPage = ()=>{
+    return (
+        <Header>How are you</Header>
+    )
+}
+
 const root = ReactDOM.createRoot(document.getElementById('root'))
-root.render(structure)
+// root.render(jsxheading)
+
+root.render(<MainPage />)
