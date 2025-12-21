@@ -1,6 +1,7 @@
+import { Link } from "react-router";
 import RestuarantCard from "./RestuarantCard";
-import { restuarantData } from "../utils/mockData";
 import { useEffect, useState } from "react";
+import { BASE_URL } from "../utils/constants";
 
 const Body = () => {
   const [restuarants, setRestuarants] = useState([]);
@@ -26,16 +27,14 @@ const Body = () => {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const data = await fetch(
-        "https://www.swiggy.com/dapi/restaurants/list/v5?lat=28.4031289&lng=77.2726212&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING"
-      );
+      const data = await fetch(BASE_URL + "listRestaurants");
       const json = await data.json();
       setRestuarants(
-        json.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
+        json.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
           ?.restaurants
       );
       setFilteredRestuarant(
-        json.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
+        json.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
           ?.restaurants
       );
     } catch (err) {
@@ -69,7 +68,9 @@ const Body = () => {
           </button>
           <div className="res-container">
             {restuarants?.map((restuarant) => (
-              <RestuarantCard key={restuarant.info.id} resData={restuarant} />
+              <Link to={`/restuarant/${restuarant.info.id}`} key={restuarant.info.id}>
+                <RestuarantCard resData={restuarant} />
+              </Link>
             ))}
           </div>
         </>
