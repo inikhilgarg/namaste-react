@@ -1,33 +1,16 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import { BASE_URL } from "../utils/constants.js";
 import { get } from "lodash";
+import useRestuarantMenu from "../utils/useRestuarantMenu";
 
 
 const RestuarantInfo = ()=>{
     const {id} = useParams();
-    const [resInfo, setResInfo] = useState([]);
-    const [loading, setLoading ] = useState(false);
-    const {name='', costForTwo='', cuisines=[]} = get(resInfo, '[2].card.card.info', '') || {};
-    const cards = get(resInfo, '[4].groupedCard.cardGroupMap.REGULAR.cards', []) || []
-    useEffect(()=>{
-        const fetchResInfo = async ()=>{
-            setLoading(true);
-            try {
-                const data = await fetch(BASE_URL + 'listRestaurantMenu/' + id);
-                const json = await data.json();
-                setResInfo(json.data?.cards);
-                console.log("🚀 ~ fetchResInfo ~ res:", json);
-            }
-            catch (err){
-                console.log("🚀 ~ fetchResInfo ~ err:", err);
-            }
-            finally{
-                setLoading(false); 
-            }
-        }
-        fetchResInfo();
-    },[])
+    console.log("🚀 ~ RestuarantInfo ~ id:", id)
+    const {loading, resMenu} = useRestuarantMenu(id);
+    console.log("🚀 ~ RestuarantInfo ~ resMenu:", resMenu)
+    const {name='', costForTwo='', cuisines=[]} = get(resMenu, '[2].card.card.info', '') || {};
+    const cards = get(resMenu, '[4].groupedCard.cardGroupMap.REGULAR.cards', []) || []
 
     const MENU_TYPE="type.googleapis.com/swiggy.presentation.food.v2.ItemCategory";
     const categories=cards.filter(c => c.card?.card?.["@type"] === MENU_TYPE);

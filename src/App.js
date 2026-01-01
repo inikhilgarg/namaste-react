@@ -6,6 +6,8 @@ import About from "./components/About.js";
 import Contact from "./components/Contact.js";
 import Error from "./components/Error.js";
 import RestuarantInfo from "./components/RestuarantInfo.js";
+import { lazy, Suspense } from "react";
+const Instamart = lazy(()=>import("./components/Instamart.js"))
 
 const AppLayout = () => {
   return (
@@ -36,6 +38,10 @@ const appRouter = createBrowserRouter([
       {
         path: '/restuarant/:id',
         element: <RestuarantInfo />
+      },
+      {
+        path: '/instamart',
+        element: <Suspense fallback={<h1>Loading...</h1>}><Instamart/></Suspense>
       }
     ],
     errorElement: <Error />,
